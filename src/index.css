@@ -1,0 +1,783 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+    --font-heading: ui-sans-serif, system-ui, sans-serif;
+    --font-body: ui-sans-serif, system-ui, sans-serif;
+    --font-display: ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --font-arcane: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #0a1025;
+  }
+
+  body {
+    @apply text-foreground font-body;
+  }
+}
+
+/* Arcane Circle auth surfaces. The game is a night-blue, gold-lit world, so the auth
+   screens remap the semantic tokens for that palette instead of inventing colors in
+   markup. Every shadcn control inside .arcane-auth (inputs, buttons, popovers, code
+   slots) inherits it, including the two-factor screens. */
+@layer components {
+  /* The entry screens use the game's own palette and surfaces: the same night sky, gold
+     rule, mint focus and serif voice as ArcaneCircle's menus and panels. */
+  .arcane-auth {
+    --night: #0a1025;
+    --gold: #f3ce89;
+    --pale: #fff0c9;
+    --mint: #86f6ff;
+    --coral: #ff9984;
+    --background: 228 60% 9%;
+    --foreground: 44 100% 89%;
+    --card: 226 55% 11%;
+    --card-foreground: 44 100% 89%;
+    --popover: 226 55% 11%;
+    --popover-foreground: 44 100% 89%;
+    --primary: 41 84% 75%;
+    --primary-foreground: 228 60% 9%;
+    --secondary: 225 42% 16%;
+    --secondary-foreground: 44 100% 89%;
+    --muted: 225 38% 15%;
+    --muted-foreground: 39 18% 70%;
+    --accent: 225 42% 20%;
+    --accent-foreground: 44 100% 89%;
+    --destructive: 11 100% 76%;
+    --destructive-foreground: 228 60% 9%;
+    --border: 40 22% 28%;
+    --input: 40 22% 30%;
+    --ring: 184 100% 76%;
+    --radius: 0.75rem;
+  }
+
+  .ac-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    background: radial-gradient(ellipse at 50% 70%, #2b4f7d 0%, #16233f 44%, #070c21 100%);
+    color: var(--pale);
+  }
+
+  /* The game's own title scrim: dark from the bottom on a phone and from the left on a wide
+     screen, exactly where the game puts it behind its home menu. */
+  .ac-gate::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(0deg, #04091cfa 16%, #070c21ee 46%, #0b1230a8 74%, #0d13363d 100%);
+  }
+
+  .ac-gate__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: clamp(18px, 3.6vh, 32px);
+    width: 100%;
+    min-height: 100%;
+    padding: max(22px, env(safe-area-inset-top)) 18px max(26px, env(safe-area-inset-bottom));
+  }
+
+  .ac-gate__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 27rem;
+    text-align: center;
+  }
+
+  .ac-brand__logo {
+    display: block;
+    width: clamp(206px, 58vmin, 430px);
+    height: auto;
+    filter: drop-shadow(0 12px 34px #f5d98a2b);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 78%, #0000 100%);
+    mask-image: radial-gradient(ellipse at center, #000 78%, #0000 100%);
+  }
+
+  .ac-flourish {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: min(100%, 340px);
+    color: var(--gold);
+    font-size: 17px;
+  }
+
+  .ac-flourish::before,
+  .ac-flourish::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, #f1c57b);
+  }
+
+  .ac-flourish::after {
+    transform: rotate(180deg);
+  }
+
+  .ac-flourish b {
+    width: 5px;
+    height: 5px;
+    transform: rotate(45deg);
+    border: 1px solid currentColor;
+  }
+
+  .ac-flourish strong {
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .ac-gate__tagline {
+    max-width: 30ch;
+    color: #a9b9d6;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* The game's dialog panel, value for value: the same frame, glow and inner gold rule. */
+  .ac-panel {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    padding: clamp(18px, 4.5vmin, 37px);
+    border: 1px solid #d7b67791;
+    border-radius: 14px;
+    background: radial-gradient(ellipse at 50% 0, #242c51, #101630 85%);
+    box-shadow: inset 0 0 14px #08113066, 0 4px 18px #06081b35;
+    animation: ac-rise 0.32s ease-out both;
+  }
+
+  .ac-panel::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid #f8d99338;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .ac-panel > * {
+    position: relative;
+  }
+
+  .ac-headicon {
+    display: block;
+    width: 22px;
+    height: 22px;
+    margin: 0 auto 4px;
+    color: var(--gold);
+    opacity: 0.92;
+  }
+
+  .ac-title {
+    margin: 6px 0 0;
+    color: #fff6dc;
+    font: normal clamp(28px, 4.6vh, 40px) / 1.15 var(--font-arcane);
+    letter-spacing: -0.015em;
+    text-align: center;
+    text-shadow: 0 2px 0 #4a3340, 0 6px 26px #f5d98a2e;
+  }
+
+  .ac-sub {
+    max-width: 30ch;
+    margin: 8px auto 0;
+    color: #d9dbe7;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .ac-panel__body {
+    margin-top: 18px;
+    text-align: left;
+  }
+
+  .ac-panel__foot {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid #f8d99322;
+    color: #b6c4de;
+    font-size: 13.5px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .ac-field {
+    margin-bottom: 14px;
+  }
+
+  .ac-field__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .ac-label {
+    color: var(--gold);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .ac-inputwrap {
+    position: relative;
+  }
+
+  .ac-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    border: 1px solid #d7b67791;
+    border-radius: 7px;
+    background: linear-gradient(110deg, #172448f5, #0e142df5);
+    box-shadow: inset 0 0 14px #08113066;
+    color: #fff8df;
+    font: 16px/1.3 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    transition: border-color 0.16s, box-shadow 0.16s;
+  }
+
+  .ac-input::placeholder {
+    color: #7e93b8;
+  }
+
+  .ac-input:focus {
+    border-color: var(--mint);
+    outline: 2px solid var(--mint);
+    outline-offset: -2px;
+  }
+
+  .ac-input[aria-invalid='true'] {
+    border-color: var(--coral);
+    box-shadow: inset 0 2px 10px #2a0d12aa;
+  }
+
+  .ac-input--icon {
+    padding-left: 42px;
+  }
+
+  .ac-input--action {
+    padding-right: 48px;
+  }
+
+  .ac-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    color: #8fa6c9;
+    pointer-events: none;
+  }
+
+  .ac-reveal {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: #9db0cf;
+    cursor: pointer;
+    transform: translateY(-50%);
+  }
+
+  .ac-reveal:hover {
+    color: var(--pale);
+  }
+
+  .ac-reveal:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 2px;
+  }
+
+  .ac-error {
+    margin-top: 6px;
+    color: var(--coral);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .ac-hint {
+    color: #9db0cf;
+  }
+
+  .ac-choice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 13px;
+    width: 100%;
+    min-height: clamp(53px, 8.6vh, 76px);
+    padding: 5px 24px;
+    overflow: hidden;
+    border: 1px solid #d7b67791;
+    border-radius: 7px;
+    background: linear-gradient(110deg, #172448f5, #0e142df5);
+    box-shadow: inset 0 0 14px #08113066, 0 4px 18px #06081b35;
+    color: var(--pale);
+    font: normal clamp(19px, 3.2vh, 29px) / 1.2 var(--font-arcane);
+    letter-spacing: 0.012em;
+    cursor: pointer;
+    transition: filter 0.16s;
+  }
+
+  .ac-choice::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid #f8d99338;
+    border-radius: 4px;
+    pointer-events: none;
+  }
+
+  .ac-choice:hover {
+    filter: brightness(1.12);
+  }
+
+  .ac-choice:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 2px;
+  }
+
+  .ac-choice:disabled {
+    opacity: 0.62;
+    cursor: progress;
+  }
+
+  .ac-choice svg {
+    width: 26px;
+    height: 26px;
+    flex: none;
+    color: var(--gold);
+  }
+
+  .ac-choice em {
+    width: 26px;
+    flex: none;
+    padding-bottom: 4px;
+    font: normal 32px Georgia;
+    opacity: 0.7;
+  }
+
+  /* The game's sprite, drawn with its own symbol geometry. */
+  .ac-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .ac-gameicon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .ac-choice--primary {
+    border-color: #ffe6ab;
+    background: linear-gradient(112deg, #e3ae58, #ffe5ac 48%, #eabb70);
+    box-shadow: 0 5px 27px #eab85b24;
+    color: #251c26;
+  }
+
+  .ac-choice--primary::after {
+    border-color: #86501773;
+  }
+
+  .ac-choice--primary svg {
+    color: #523822;
+  }
+
+  .ac-choice--primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 40%, #ffffff69, transparent 60%);
+    transform: translateX(-110%);
+    animation: ac-shine 6s 2s infinite;
+    pointer-events: none;
+  }
+
+  .ac-choice--quiet {
+    justify-content: center;
+    min-height: 52px;
+    font: 500 16px/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .ac-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+    color: var(--gold);
+  }
+
+  .ac-divider::before,
+  .ac-divider::after {
+    content: '';
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, #f1c57b55);
+  }
+
+  .ac-divider span {
+    color: #9fb0cf;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .ac-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    border-radius: 4px;
+    color: #ebe1d5;
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .ac-link:hover {
+    color: #fff6dc;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .ac-link:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 2px;
+  }
+
+  .ac-notice {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 11px 13px;
+    border: 1px solid #ff998488;
+    border-radius: 10px;
+    background: #2a1220cc;
+    color: #ffc9bd;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+
+  /* A still of the title scene: the game's castle, crystals and wizard behind the panel. One
+     image rather than a running game, so the entry screens never boot WebGL or audio.
+     Decorative only: never focusable, never takes a pointer. */
+  .ac-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .ac-backdrop__scene {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 45%;
+    background: #070c21;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* The same capture, framed the way the game frames its own art: a bordered pane beside the
+     panel on a wide screen, sized so the whole scene fits without cropping. */
+  .ac-art {
+    position: relative;
+    display: none;
+    width: min(100%, 25rem, 41.6vh);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border: 1px solid #d7b67791;
+    border-radius: 14px;
+    background: #0b1130;
+    box-shadow: inset 0 0 14px #08113066, 0 26px 60px -30px #04091cd9;
+  }
+
+  .ac-art::after {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 1px solid #f8d99333;
+    border-radius: 9px;
+    pointer-events: none;
+  }
+
+  .ac-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+  }
+
+  /* The game's own flourish and sigil, kept for the in-world chrome that uses them. */
+  .arcane-panel {
+    background: linear-gradient(180deg, rgb(17 26 54 / 0.92), rgb(9 14 32 / 0.96));
+    box-shadow: 0 32px 90px -48px #000, inset 0 1px 0 rgb(243 206 137 / 0.14);
+    backdrop-filter: blur(12px);
+  }
+
+  .arcane-sigil {
+    display: inline-flex;
+    height: 2.25rem;
+    width: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(45deg);
+    border-radius: 0.75rem;
+    border: 1px solid rgb(243 206 137 / 0.35);
+    background: radial-gradient(circle at 50% 0%, rgb(243 206 137 / 0.2), rgb(10 16 37 / 0.9));
+    box-shadow: 0 0 22px -6px rgb(134 246 255 / 0.45);
+  }
+
+  .arcane-sigil > svg {
+    transform: rotate(-45deg);
+  }
+
+  /* The account pill lives in the game's top-left corner, where the game now puts its
+     own replay control. Offset it by the same edge the game uses (its --edge token),
+     plus that control's height and a gap, so the two never overlap on any screen. */
+  .ac-account-chip {
+    position: fixed;
+    left: calc(env(safe-area-inset-left, 0px) + clamp(16px, 3.3vmin, 42px));
+    top: calc(env(safe-area-inset-top, 0px) + clamp(16px, 3.3vmin, 42px) + 52px);
+    z-index: 30;
+  }
+}
+
+@media (min-width: 900px) {
+  .ac-gate::before {
+    background: linear-gradient(90deg, #070c21fc, #090e28ec 22%, #0d1336b8 37%, #11193230 59%, transparent 72%),
+      linear-gradient(0deg, #04091cba, transparent 22%);
+  }
+
+  .ac-gate__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+    align-items: center;
+    gap: clamp(36px, 6vw, 88px);
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: clamp(32px, 6vh, 64px) clamp(28px, 5vw, 64px);
+  }
+
+  .ac-gate__brand {
+    align-items: flex-start;
+    max-width: 30rem;
+    text-align: left;
+  }
+
+  .ac-brand__logo {
+    width: clamp(280px, 30vw, 400px);
+  }
+
+  /* A wide screen shows the scene as a framed art pane in the brand column, so the whole
+     capture is visible and the panel keeps the right side to itself. */
+  .ac-backdrop {
+    display: none;
+  }
+
+  .ac-art {
+    display: block;
+  }
+}
+
+@media (max-width: 899px) {
+  .ac-gate__tagline {
+    display: none;
+  }
+}
+
+@media (max-height: 720px) and (max-width: 899px) {
+  .ac-brand__logo {
+    width: clamp(148px, 40vw, 220px);
+  }
+
+  .ac-gate__brand {
+    gap: 8px;
+  }
+
+  .ac-gate__inner {
+    gap: 14px;
+    padding-top: max(16px, env(safe-area-inset-top));
+  }
+}
+
+@keyframes ac-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ac-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ac-shine {
+  0%,
+  62% {
+    transform: translateX(-110%);
+  }
+  82%,
+  100% {
+    transform: translateX(110%);
+  }
+}
+
+@keyframes ac-drift {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-70vh) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-panel,
+  .ac-choice--primary::before,
+  .arcane-auth .animate-spin {
+    animation: none !important;
+  }
+
+  .ac-choice,
+  .ac-input {
+    transition: none;
+  }
+}
+
+/* The entry scene carries its own motion; the old backdrop keyframes are gone. */
