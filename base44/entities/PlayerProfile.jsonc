@@ -1,0 +1,93 @@
+{
+  "name": "PlayerProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "The account that owns this profile. Written by the server only."
+    },
+    "display_name": {
+      "type": "string",
+      "description": "World name shown to other wizards. Unique across accounts, case-insensitive."
+    },
+    "name_key": {
+      "type": "string",
+      "description": "Lowercased display_name, used for the uniqueness check."
+    },
+    "wizard_code": {
+      "type": "string",
+      "description": "Appearance code in the game's wiz1 format."
+    },
+    "pet_id": {
+      "type": "string",
+      "description": "Active companion id, empty when none."
+    },
+    "mount_id": {
+      "type": "string",
+      "description": "Selected mount id, empty when none."
+    },
+    "owned_pets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Companions this account has declared from its save."
+    },
+    "owned_mounts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Mounts this account has declared from its save."
+    },
+    "bosses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Progression islands this account has unlocked, empty for new accounts."
+    },
+    "level": {
+      "type": "number",
+      "description": "Level declared by the game save."
+    },
+    "xp": {
+      "type": "number",
+      "description": "Experience declared by the game save."
+    }
+  },
+  "required": [
+    "user_id",
+    "display_name",
+    "name_key"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
